@@ -1,0 +1,38 @@
+# title: Mistral 5 Flash k3
+# hardware: Mac Studio, 256 GB
+# min_tesserax: 0.8.20
+# tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 16 sessions ran for 43 minutes: 248 requests finished with no errors. In a second test with the KV memory at its full 2,097,152 tokens, at least 14% of memory (36 GiB) stayed free.
+name = "mistral-5-flash"
+about = "Mistral 5 Flash 422B EXLR8 k3 (MXFP8 dense and LM head, BF16 compute, 16 slots, 2M FP8 KV, MTP auto) for the 256 GB Mac Studio"
+
+[weights]
+hf = "kindlingai/mistral-5-flash-422b-exlr8@27301235d8bedbdb7d6519d2c9831ba389eeb4e0"
+
+[lower]
+compute = "bf16"
+shape = [
+  ["batch:rows", 4096],
+  ["batch:fine_rows", 1],
+  ["picked_trellis_metal:grp_splits", 4],
+]
+
+[serve]
+task = "generate"
+served_model_name = "mistral-5-flash"
+manifest = "k3"
+weight_dtype = "mxfp8"
+head_dtype = "mxfp8"
+kv_dtype = "fp8"
+slots = 16
+kv_cache_tokens = 2097152
+max_model_len = 1048576
+mtp = "auto"
+reuse_prefix = true
+guided = true
+sampling_defaults = "model"
+
+[config."generation_config.json"]
+temperature = 0.6
+top_p = 0.95
+top_k = 20
+min_p = 0.05
