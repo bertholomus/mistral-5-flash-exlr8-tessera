@@ -1,0 +1,15 @@
+{
+ "name": "Mistral 5 Flash",
+ "sub": "422B mixture of experts, 24B active.",
+ "weights": [
+  {
+   "title": "EXLR8 k3",
+   "on": "Mac Studio"
+  }
+ ],
+ "weights_text": [
+  "| Weights | Bits per expert weight | Loaded size |\n|---|---|---|\n| **EXLR8 k3** (used here) | 3.00 | 146 GiB |",
+  "k3 is the largest version in the weights repo. [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.",
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k3 means 3 bits per expert weight."
+ ]
+}
