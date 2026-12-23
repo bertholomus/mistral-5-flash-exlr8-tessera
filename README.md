@@ -13,6 +13,17 @@ npm install -g @kindlingai/tessera@0.8.20
 Then copy the command for your hardware. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 <!-- recipes:start -->
+| Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
+|---|---|---|---|---|
+| Mac Studio, 256 GB | [Mistral 5 Flash k3](mac-studio-256gb/) | 2,097,152 fp8 | 16 | 0.8.20 or newer |
+
+**Mac Studio, 256 GB: Mistral 5 Flash k3**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/mistral-5-flash-exlr8-tessera#6380d27ec60655c3a716b3265c55f2cfdd6f7721 serve
+```
+
+Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 16 sessions ran for 43 minutes: 248 requests finished with no errors. In a second test with the KV memory at its full 2,097,152 tokens, at least 14% of memory (36 GiB) stayed free.
 <!-- recipes:end -->
 
 ## More
