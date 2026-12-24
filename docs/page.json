@@ -20,5 +20,41 @@
    "grade": "A+",
    "how": "Our run, 2026-12-24, tesserax 0.8.20. Thinking on, 8,192-token limit per answer. 2 of 48 tasks ran out of time."
   }
- ]
+ ],
+ "businessmark": [
+  {
+   "title": "EXLR8 k3",
+   "on": "Mac Studio",
+   "run": {
+    "solved": 15,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 15,
+    "packs_tasks": 24,
+    "pass_rate_pct": 87.5,
+    "passed_runs": 63,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "median_wall_min": 10.83,
+    "quality_pct": 97.0,
+    "speed": 20.2,
+    "domains": {
+     "appointment_setting": 91.53,
+     "accounting": 97.26,
+     "network_security": 96.73,
+     "agency_ops": 98.17,
+     "local_seo": 98.33,
+     "web_delivery": 100.0
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-24"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "This is our own run with this repo's recipe, with thinking on. Our test script stopped the server too early the first time, so 11 of the 72 tries lost their connection. We ran those 11 again, as the BusinessMark rules ask. The original model has no BusinessMark score yet, so we cannot say how much the smaller weights matter here."
 }
