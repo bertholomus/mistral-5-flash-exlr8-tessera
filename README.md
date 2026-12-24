@@ -34,6 +34,7 @@ Then copy the command for your hardware. The first start downloads the weights.
 [![Mistral 5 Flash k3 on Mac Studio, 256 GB: 57.6 tok/s for one session, 123.1 tok/s in total for 8 sessions, 1,222 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/mistral-5-flash-exlr8-tessera#6380d27ec60655c3a716b3265c55f2cfdd6f7721 serve
 ```
 
