@@ -11,11 +11,11 @@ Tested settings for running Mistral 5 Flash with [Tessera](https://github.com/ki
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| Mac Studio, 256 GB | [Mistral 5 Flash k3](#mac-studio-256-gb-mistral-5-flash-k3) | **57.6** | **123.1** (8 sessions) | **1,222** (32K) | 1M | 2,097,152 fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [Mistral 5 Flash k3](#mac-studio-256-gb-mistral-5-flash-k3) | **57.6** | **123.1** | **1,222** | 1M | 2,097,152&nbsp;fp8 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
