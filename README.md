@@ -72,13 +72,19 @@ curl http://localhost:8000/v1/chat/completions \
 <!-- weights:start -->
 ## The weights
 
-| Weights | Bits per expert weight | Loaded size |
-|---|---|---|
-| **EXLR8 k3** (used here) | 3.00 | 146 GiB |
+| Weights | Bits per expert weight | Size | KL from the original | Same top token |
+|---|---|---|---|---|
+| **EXLR8 k3** (used here) | 3.00 | 170.6 GiB | 0.0188 | 94.9% |
+| EXLR8 bit275 | 2.75 | 158.7 GiB | 0.0228 | 94.3% |
+| EXLR8 bit250 | 2.50 | 146.9 GiB | 0.0383 | 92.9% |
+| EXLR8 bit225 | 2.25 | 135.1 GiB | 0.0509 | 91.7% |
+| EXLR8 k2 | 2.00 | 123.3 GiB | 0.0616 | 90.6% |
 
-k3 is the largest version in the weights repo. [QuantMark](https://github.com/kindlingai/quantmark), a benchmark for quantized weights, has not scored this model yet.
+KL measures how far the answers drift from the original model: lower is closer. Same top token is how often both models rate the same next token highest. k3 is the largest version in the weights repo, and the closest to the original. The repo also has a smaller k1p5, which we did not measure. Sizes are the text weights as listed there. The server also needs memory for the KV and its own work.
 
-**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k3 means 3 bits per expert weight.
+**These scores are our own measurement, not results from the [QuantMark](https://github.com/kindlingai/quantmark) board, so please do not compare them with board numbers.** We used 206,411 tokens from QuantMark's public test set for Mistral 5 Nano. The original model and these weights both ran in tesserax 0.8.23 on four RTX PRO 6000 cards.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k3 means 3 bits per expert weight, and bit250 means 2.5 bits on average.
 <!-- weights:end -->
 
 ## Links
